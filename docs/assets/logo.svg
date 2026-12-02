@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 64" role="img" aria-label="JASS IDE">
+  <defs>
+    <linearGradient id="j-rim" x1="12" y1="4" x2="52" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F4D784"/>
+      <stop offset="48%" stop-color="#DCA848"/>
+      <stop offset="100%" stop-color="#9A6C1F"/>
+    </linearGradient>
+    <radialGradient id="j-core" cx="32" cy="21" r="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22222A"/>
+      <stop offset="65%" stop-color="#131318"/>
+      <stop offset="100%" stop-color="#0A0A0D"/>
+    </radialGradient>
+    <linearGradient id="j-gold" x1="22" y1="15" x2="42" y2="49" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F9E4A4"/>
+      <stop offset="52%" stop-color="#DCA848"/>
+      <stop offset="100%" stop-color="#B58129"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 3 57 17.5v29L32 61 7 46.5v-29z" fill="url(#j-core)" stroke="url(#j-rim)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M32 5.2 54.5 18.2 32 31.2 9.5 18.2z" fill="#FFFFFF" opacity="0.045"/>
+  <path d="M32 8.8 52 20.4v23.2L32 55.2 12 43.6V20.4z" fill="none" stroke="#5E4822" stroke-width="1"/>
+  <path d="M34 17.8h8.2l-2 3.2v15.4c0 6.8-4.7 11.4-11.3 11.4-5.7 0-9.9-3.6-10.7-9l5.2-1c.4 2.9 2.3 4.8 5.2 4.8 3.6 0 5.7-2.2 5.7-6.2V21h-2.1z" fill="#000000" opacity="0.55" transform="translate(0,1.2)"/>
+  <path d="M34 17h8.2l-2 3.2v15.4c0 6.8-4.7 11.4-11.3 11.4-5.7 0-9.9-3.6-10.7-9l5.2-1c.4 2.9 2.3 4.8 5.2 4.8 3.6 0 5.7-2.2 5.7-6.2V20.2h-2.1z" fill="url(#j-gold)"/>
+  <text x="74" y="42" font-family="Cinzel, Georgia, serif" font-size="28" font-weight="600" letter-spacing="2.4" fill="#EAEAEF">JASS</text>
+  <text x="157" y="42" font-family="Inter, 'Segoe UI', sans-serif" font-size="24" font-weight="300" letter-spacing="2.2" fill="#94949E">IDE</text>
+</svg>

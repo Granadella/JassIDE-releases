@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JassIDE: Code editor for Warcraft III map scripting</title>
+  <meta
+    name="description"
+    content="A modern code editor for Warcraft III map scripting: write, check, convert and test JASS, vJASS, ZINC, cJass, Lua and AngelScript without leaving one window."
+  />
+  <meta name="theme-color" content="#0B0B0D" />
+  <link rel="canonical" href="https://granadella.github.io/JassIDE-releases/" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Open Graph & Twitter Card (absolute GitHub Pages URLs required by crawlers) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="JassIDE" />
+  <meta property="og:title" content="JassIDE: Code editor for Warcraft III map scripting" />
+  <meta
+    property="og:description"
+    content="A modern code editor for Warcraft III map scripting: write, check, convert and test JASS, vJASS and Lua without leaving one window."
+  />
+  <meta property="og:url" content="https://granadella.github.io/JassIDE-releases/" />
+  <meta property="og:image" content="https://granadella.github.io/JassIDE-releases/assets/screens/hero-editor.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="768" />
+  <meta property="og:image:alt" content="JassIDE workspace editing a Warcraft III map script with semantic colors and rawcode autocomplete" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="JassIDE: Code editor for Warcraft III map scripting" />
+  <meta
+    name="twitter:description"
+    content="Write, check, convert and test JASS, vJASS, ZINC, cJass, Lua and AngelScript in one portable Windows editor."
+  />
+  <meta name="twitter:image" content="https://granadella.github.io/JassIDE-releases/assets/screens/hero-editor.png" />
+
+  <!-- Google Fonts with display=swap; falls back cleanly to system fonts offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="JassIDE home">
+        <svg class="brand-mark" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 3 57 17.5v29L32 61 7 46.5v-29z" fill="#121216" stroke="#DCA848" stroke-width="3.4" stroke-linejoin="round" />
+          <path d="M32 8.8 52 20.4v23.2L32 55.2 12 43.6V20.4z" fill="none" stroke="#5E4822" stroke-width="1.2" />
+          <path d="M33.5 16h9.5l-2.2 3.6v15.8c0 7.4-5.1 12.4-12.2 12.4-6.1 0-10.6-3.9-11.5-9.7l5.8-1.1c.5 3.1 2.5 5.1 5.6 5.1 3.8 0 6-2.3 6-6.7V19.6h-2.3z" fill="#DCA848" />
+        </svg>
+        <span class="brand-wordmark" translate="no">
+          <span class="brand-jass">JASS</span><span class="brand-ide">IDE</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
+        <a href="#features" data-i18n="nav.features">Features</a>
+        <a href="#showcase" data-i18n="nav.showcase">Highlights</a>
+        <a href="#how-it-works" data-i18n="nav.workflow">How it works</a>
+        <a href="#download" data-i18n="nav.download">Download</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-opt" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-opt" data-lang="pt-BR" aria-pressed="false">PT-BR</button>
+          <button type="button" class="lang-opt" data-lang="es" aria-pressed="false">ES</button>
+          <button type="button" class="lang-opt" data-lang="ru" aria-pressed="false">RU</button>
+        </div>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="main-nav"
+          aria-label="Toggle menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1 class="hero-title" data-i18n="hero.title">Warcraft III map scripting in one window</h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          A modern code editor for Warcraft III map scripting: write, check, convert and test JASS, vJASS and Lua without leaving one window.
+        </p>
+
+        <div class="hero-actions">
+          <a
+            class="btn-primary"
+            href="https://github.com/Granadella/JassIDE-releases/releases/latest"
+            rel="noopener"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16" />
+            </svg>
+            <span data-i18n="cta.download">Download for Windows</span>
+          </a>
+          <a class="link-secondary" href="#features" data-i18n="hero.seeFeatures">See features</a>
+        </div>
+
+        <p class="hero-meta mono" data-i18n="hero.meta">
+          Windows 10 / 11 (64-bit) · Portable zip · Bundled pjass, JassHelper &amp; AdicHelper · Checks with pjass and launches Warcraft III to test
+        </p>
+
+        <figure class="hero-stage">
+          <button
+            type="button"
+            class="screen-trigger"
+            data-lightbox="assets/screens/hero-editor.png"
+            data-caption-key="screen.heroCaption"
+            aria-label="Enlarge editor screenshot"
+          >
+            <img
+              class="screen-img"
+              src="assets/screens/hero-editor.png"
+              width="1280"
+              height="768"
+              loading="eager"
+              fetchpriority="high"
+              alt="JassIDE main editor showing vJASS code, semantic variable colors, rawcode autocomplete and project library status"
+              data-i18n-alt="screen.heroAlt"
+            />
+          </button>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Features Grid -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="features.title">Everything built for WC3 scripting</h2>
+          <p class="section-lead" data-i18n="features.lead">
+            JASS, vJASS, ZINC, cJass, Lua and AngelScript (via UjAPI) in a fast Monaco workspace with direct MPQ access and bundled verifiers.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <svg class="feature-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m8 6-5 6 5 6M16 6l5 6-5 6M13.5 4l-3 16" />
+            </svg>
+            <h3 data-i18n="feat.editor.title">Monaco editor &amp; rawcodes</h3>
+            <p data-i18n="feat.editor.desc">
+              Syntax highlighting, hover, F12 definition, Callers, rename, extract function, quick fixes, command palette (Ctrl+Shift+P), semantic colors for locals/params/globals, rawcode autocomplete and rawcode ↔ number converter.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <svg class="feature-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4H10l2 2h6.5A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z" />
+            </svg>
+            <h3 data-i18n="feat.projects.title">Multi-file projects</h3>
+            <p data-i18n="feat.projects.desc">
+              Open a folder with .jasside.json so pjass checks project libs alongside every file, with a badge showing active libs. Cross-file F12, references, rename, struct autocomplete and clickable //! import, include and #include links.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <svg class="feature-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 4.5 6v5.5c0 5 3.2 8.7 7.5 9.5 4.3-.8 7.5-4.5 7.5-9.5V6z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <h3 data-i18n="feat.check.title">Verification &amp; WC3 warnings</h3>
+            <p data-i18n="feat.check.desc">
+              Integrated pjass, JassHelper, AdicHelper, plus Lua and AngelScript syntax checks. Flags handle/group/location leaks, GetLocalPlayer desyncs, wait in callbacks, integer division, loops without exitwhen and version-missing names.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <svg class="feature-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5z" />
+              <path d="M12 12 20 7.5M12 12v9M12 12 4 7.5" />
+            </svg>
+            <h3 data-i18n="feat.maps.title">Direct .w3x / .w3m &amp; Inspector</h3>
+            <p data-i18n="feat.maps.desc">
+              Open and save war3map.j or war3map.lua directly inside the MPQ without external tools, keeping encoding and line endings intact. Read-only inspector for units, items, abilities, destructables, buffs, upgrades, war3map.w3i and .slk tables.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <svg class="feature-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 5.5 19 12 7 18.5z" />
+            </svg>
+            <h3 data-i18n="feat.test.title">F9 map testing</h3>
+            <p data-i18n="feat.test.desc">
+              Press F9 to validate with pjass and launch your installed Warcraft III on the selected version, from classic releases to Reforged. The Test output panel shows messages your map writes with Preload.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <svg class="feature-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 7h11m0 0-3.5-3.5M18 7l-3.5 3.5M17 17H6m0 0 3.5-3.5M6 17l3.5 3.5" />
+            </svg>
+            <h3 data-i18n="feat.convert.title">Convert to Lua &amp; ZINC → vJASS</h3>
+            <p data-i18n="feat.convert.desc">
+              Convert JASS, vJASS, ZINC and cJass to WC3 1.31+ Lua with diff preview, manual-review warnings, safe mode and Include //! import expansion. Tested cases matched JASS output in-game. Also transpiles ZINC to vJASS.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <svg class="feature-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="6" cy="6" r="2.5" />
+              <circle cx="18" cy="6" r="2.5" />
+              <circle cx="6" cy="18" r="2.5" />
+              <path d="M6 8.5v7M18 8.5a6 6 0 0 1-6 6H8.5" />
+            </svg>
+            <h3 data-i18n="feat.prod.title">Diff, history, Git &amp; API</h3>
+            <p data-i18n="feat.prod.desc">
+              Side-by-side tab and file diff, automatic local file versions, Git panel (stage, commit, history), folder search and replace, split editor, minimap, sticky scroll and an API browser with all natives and BJs for your game version.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <svg class="feature-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7A2.5 2.5 0 0 1 16.5 16H11l-4 4v-4h-.5A2.5 2.5 0 0 1 4 13.5v-7z" />
+            </svg>
+            <h3 data-i18n="feat.ai.title">Optional AI chat &amp; themes</h3>
+            <p data-i18n="feat.ai.desc">
+              Connect your installed Claude Code, Antigravity CLI or Codex CLI via local MCP (127.0.0.1) to review proposed diffs inline. Ships with dark themes, 4 UI languages (EN, PT-BR, ES, RU) and signed opt-in updates.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Alternating Large Showcases -->
+    <section class="section section-alt" id="showcase">
+      <div class="container showcase-stack">
+        <!-- Strip 1: Diagnostics & Multi-file -->
+        <article class="showcase-row">
+          <div class="showcase-copy">
+            <h2 class="section-title" data-i18n="show.diag.title">Real verifiers, plus Warcraft III diagnostics</h2>
+            <p data-i18n="show.diag.p1">
+              JassIDE is not an interpreter. It runs the bundled pjass, JassHelper (vJASS and ZINC) and AdicHelper (cJass) directly on your files, along with syntax checking for Lua and AngelScript (.as via UjAPI).
+            </p>
+            <p data-i18n="show.diag.p2">
+              On top of compiler errors, static checks catch un-nulled handle locals, groups or locations never destroyed, GetLocalPlayer desync risks, TriggerSleepAction inside callbacks, integer division pitfalls, loops without exitwhen and natives missing from your selected game version.
+            </p>
+            <div class="code-note mono" aria-label="Project configuration example">
+              <span class="code-label">.jasside.json</span>
+              <code>{"libs": ["lib", "util.j"]}</code>
+            </div>
+          </div>
+
+          <figure class="showcase-media">
+            <button
+              type="button"
+              class="screen-trigger"
+              data-lightbox="assets/screens/diagnostics.png"
+              data-caption-key="screen.diagCaption"
+              aria-label="Enlarge diagnostics screenshot"
+            >
+              <img
+                class="screen-img"
+                src="assets/screens/diagnostics.png"
+                width="1280"
+                height="768"
+                loading="lazy"
+                alt="JassIDE diagnostics panel reporting version mismatch, GetLocalPlayer desync, callback wait and location leak warnings"
+                data-i18n-alt="screen.diagAlt"
+              />
+            </button>
+          </figure>
+        </article>
+
+        <!-- Strip 2: Convert to Lua -->
+        <article class="showcase-row showcase-reverse">
+          <div class="showcase-copy">
+            <h2 class="section-title" data-i18n="show.lua.title">Migrate JASS, vJASS, ZINC and cJass to Lua</h2>
+            <p data-i18n="show.lua.p1">
+              Convert scripts to Warcraft III 1.31+ Lua with a side-by-side diff preview before saving. Safe mode and explicit warnings highlight anything that deserves manual review, and you can also transpile ZINC directly to vJASS.
+            </p>
+            <p data-i18n="show.lua.p2">
+              Enable Include //! import to expand and convert imported libraries into the output .lua file. Across our in-game parity test cases, the converted Lua output matched JASS behavior identically.
+            </p>
+          </div>
+
+          <figure class="showcase-media">
+            <button
+              type="button"
+              class="screen-trigger"
+              data-lightbox="assets/screens/convert-lua.png"
+              data-caption-key="screen.luaCaption"
+              aria-label="Enlarge Lua converter screenshot"
+            >
+              <img
+                class="screen-img"
+                src="assets/screens/convert-lua.png"
+                width="1280"
+                height="768"
+                loading="lazy"
+                alt="JassIDE side-by-side diff preview converting a vJASS struct with //! import into Warcraft III 1.31+ Lua"
+                data-i18n-alt="screen.luaAlt"
+              />
+            </button>
+          </figure>
+        </article>
+
+        <!-- Strip 3: Map Inspector / Optional AI Chat / Settings -->
+        <article class="showcase-row" id="inspector-showcase">
+          <div class="showcase-copy">
+            <h2 class="section-title" data-i18n="show.inspect.title">Inspect map data or pair with your local AI CLI</h2>
+
+            <div class="seg-tabs" role="tablist" aria-label="Workspace views">
+              <button
+                type="button"
+                class="seg-tab"
+                role="tab"
+                id="tab-inspector"
+                aria-selected="true"
+                aria-controls="panel-media"
+                data-screen="assets/screens/inspector.png"
+                data-view="inspector"
+                data-i18n="show.tabs.inspector"
+              >Map Inspector</button>
+              <button
+                type="button"
+                class="seg-tab"
+                role="tab"
+                id="tab-chat"
+                aria-selected="false"
+                aria-controls="panel-media"
+                data-screen="assets/screens/chat.png"
+                data-view="chat"
+                data-i18n="show.tabs.chat"
+              >AI Chat</button>
+              <button
+                type="button"
+                class="seg-tab"
+                role="tab"
+                id="tab-settings"
+                aria-selected="false"
+                aria-controls="panel-media"
+                data-screen="assets/screens/settings.png"
+                data-view="settings"
+                data-i18n="show.tabs.settings"
+              >Settings</button>
+            </div>
+
+            <div class="tab-copy" data-view-panel="inspector">
+              <p data-i18n="show.inspect.p1">
+                Open a .w3x or .w3m straight from disk. JassIDE edits war3map.j or war3map.lua inside the MPQ while preserving file encoding and line endings, with zero external MPQ tools required.
+              </p>
+              <p data-i18n="show.inspect.p2">
+                Browse units, items, abilities, destructables, buffs, upgrades, war3map.w3i and .slk tables in a read-only binary inspector, feeding accurate map rawcodes straight into editor autocomplete.
+              </p>
+            </div>
+
+            <div class="tab-copy" data-view-panel="chat" hidden>
+              <p data-i18n="show.chat.p1">
+                Optionally open the side chat with Claude Code, Antigravity CLI or Codex CLI already installed on your PC. The assistant reads your active file through a local MCP server bound to 127.0.0.1.
+              </p>
+              <p data-i18n="show.chat.p2">
+                Every suggested change appears as a diff you explicitly accept or reject. Never touch the chat panel and JassIDE never connects to any AI service.
+              </p>
+            </div>
+
+            <div class="tab-copy" data-view-panel="settings" hidden>
+              <p data-i18n="show.settings.p1">
+                Configure multiple Warcraft III installations from classic builds (including UjAPI) and 1.31+ to Reforged, pick dark themes and switch the interface between English, Português, Español and Русский.
+              </p>
+              <p data-i18n="show.settings.p2">
+                Signed update checks can be toggled off at any time in Settings &gt; Updates, and downloads never start unless you accept them.
+              </p>
+            </div>
+          </div>
+
+          <figure class="showcase-media" id="panel-media" role="tabpanel" aria-labelledby="tab-inspector">
+            <button
+              type="button"
+              class="screen-trigger"
+              id="showcase-switch-trigger"
+              data-lightbox="assets/screens/inspector.png"
+              data-caption-key="screen.inspectCaption"
+              aria-label="Enlarge workspace screenshot"
+            >
+              <img
+                class="screen-img"
+                id="showcase-switch-img"
+                src="assets/screens/inspector.png"
+                width="1280"
+                height="768"
+                loading="lazy"
+                alt="JassIDE read-only binary Map Inspector showing custom units and rawcodes from war3map.w3u"
+                data-i18n-alt="screen.inspectAlt"
+              />
+            </button>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="how.title">How it works</h2>
+          <p class="section-lead" data-i18n="how.lead">
+            From opening a map or script folder to running it inside Warcraft III in three direct steps.
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num mono" aria-hidden="true">1</span>
+            <h3 data-i18n="how.s1.title">Open</h3>
+            <p data-i18n="how.s1.desc">
+              Open a .w3x / .w3m map directly or open a project folder with .jasside.json so your shared libraries load together.
+            </p>
+          </li>
+          <li class="step-card">
+            <span class="step-num mono" aria-hidden="true">2</span>
+            <h3 data-i18n="how.s2.title">Edit and check</h3>
+            <p data-i18n="how.s2.desc">
+              Write JASS, vJASS, ZINC, cJass, Lua or AngelScript with F12 navigation, rawcode autocomplete and bundled pjass, JassHelper and AdicHelper checks.
+            </p>
+          </li>
+          <li class="step-card">
+            <span class="step-num mono" aria-hidden="true">3</span>
+            <h3 data-i18n="how.s3.title">Press F9</h3>
+            <p data-i18n="how.s3.desc">
+              JassIDE verifies the script with pjass and launches your selected Warcraft III version with the map, streaming Preload logs to Test output.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Download & Install -->
+    <section class="section section-alt" id="download">
+      <div class="container">
+        <div class="download-layout">
+          <div class="download-main">
+            <h2 class="section-title" data-i18n="dl.title">Download and install</h2>
+            <p class="download-intro" data-i18n="dl.intro">
+              Portable Windows build: no installer and no administrator privileges required. Extract the zip to any folder and run JassIDE.exe. pjass, JassHelper and AdicHelper are already bundled inside.
+            </p>
+
+            <div class="download-actions">
+              <a
+                class="btn-primary"
+                href="https://github.com/Granadella/JassIDE-releases/releases/latest"
+                rel="noopener"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 19h16" />
+                </svg>
+                <span data-i18n="cta.download">Download for Windows</span>
+              </a>
+              <a
+                class="link-secondary"
+                href="https://github.com/Granadella/JassIDE-releases/releases"
+                rel="noopener"
+                data-i18n="dl.releaseNotes"
+              >Release notes</a>
+            </div>
+
+            <dl class="req-list">
+              <div>
+                <dt data-i18n="dl.req.osLabel">Operating system</dt>
+                <dd data-i18n="dl.req.osVal">Windows 10 or Windows 11 (64-bit)</dd>
+              </div>
+              <div>
+                <dt data-i18n="dl.req.wc3Label">Warcraft III</dt>
+                <dd data-i18n="dl.req.wc3Val">Only required if you want to test maps in-game with F9</dd>
+              </div>
+              <div>
+                <dt data-i18n="dl.req.toolsLabel">Bundled tools</dt>
+                <dd data-i18n="dl.req.toolsVal">pjass, JassHelper and AdicHelper included in the zip</dd>
+              </div>
+              <div>
+                <dt data-i18n="dl.req.updatesLabel">Updates &amp; source</dt>
+                <dd data-i18n="dl.req.updatesVal">
+                  JassIDE notifies you when a signed update is available (downloads only when you accept). Source code is not public; the releases repository hosts binaries only.
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <aside class="smartscreen-box" aria-labelledby="smartscreen-heading">
+            <div class="smartscreen-head">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3 4.5 6v5.5c0 5 3.2 8.7 7.5 9.5 4.3-.8 7.5-4.5 7.5-9.5V6z" />
+                <path d="M12 8.5v4.5M12 16h.01" />
+              </svg>
+              <h3 id="smartscreen-heading" data-i18n="dl.ss.title">First launch and Windows SmartScreen</h3>
+            </div>
+            <p class="smartscreen-note" data-i18n="dl.ss.notice">
+              Windows SmartScreen may show 'Windows protected your PC' because the app is not code-signed yet. Click 'More info' → 'Run anyway'.
+            </p>
+            <ol class="smartscreen-steps">
+              <li data-i18n="dl.ss.step1">Download the portable zip and extract it to any folder on your PC.</li>
+              <li data-i18n="dl.ss.step2">Double-click JassIDE.exe. If SmartScreen shows "Windows protected your PC", click "More info".</li>
+              <li data-i18n="dl.ss.step3">Click "Run anyway" to open JassIDE.</li>
+            </ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="faq.title">Frequently asked questions</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary data-i18n="faq.q1">Is JassIDE an interpreter?</summary>
+            <p data-i18n="faq.a1">
+              No. JassIDE does not execute JASS, vJASS or Lua on its own. It uses the bundled pjass (along with JassHelper for vJASS/ZINC and AdicHelper for cJass) to verify your scripts, and launches your installed Warcraft III when you press F9 to test a map.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q2">Does it work with Warcraft III: Reforged?</summary>
+            <p data-i18n="faq.a2">
+              Yes. You can configure multiple Warcraft III versions from classic releases (including UjAPI builds) and 1.31+ through Reforged. Syntax checking, the natives API panel, version compatibility warnings and F9 testing all follow the game version you choose.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q3">Does it require internet or send my code anywhere?</summary>
+            <p data-i18n="faq.a3">
+              Your code never leaves your machine on its own. JassIDE only goes online for two things: an update check on GitHub at startup (you can turn it off in Settings &gt; Updates), and the AI chat, if you choose to use it (it talks to the AI tool you installed).
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q4">How do updates work?</summary>
+            <p data-i18n="faq.a4">
+              At startup, JassIDE checks GitHub Releases for a newer version and shows a discrete notification if one is available. Updates are cryptographically signed and only download after you accept. You can turn off automatic checks in Settings &gt; Updates.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q5">Which languages are supported?</summary>
+            <p data-i18n="faq.a5">
+              The interface is translated into 4 languages: English, Português, Español and Русский. For scripting, JassIDE supports JASS, vJASS, ZINC, cJass, Lua (1.31+) and AngelScript (.as via UjAPI).
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq.q6">Where do I report a bug?</summary>
+            <p>
+              <span data-i18n="faq.a6Prefix">Open a ticket on the releases repository issue tracker:</span>
+              <a
+                href="https://github.com/Granadella/JassIDE-releases/issues"
+                rel="noopener"
+                data-i18n="cta.reportBug"
+              >Report a bug</a>.
+              <span data-i18n="faq.a6Suffix">Include your Warcraft III version and a short script snippet or map reproduction when possible.</span>
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="JassIDE home">
+            <svg class="brand-mark" width="26" height="26" viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M32 3 57 17.5v29L32 61 7 46.5v-29z" fill="#121216" stroke="#DCA848" stroke-width="3.4" stroke-linejoin="round" />
+              <path d="M33.5 16h9.5l-2.2 3.6v15.8c0 7.4-5.1 12.4-12.2 12.4-6.1 0-10.6-3.9-11.5-9.7l5.8-1.1c.5 3.1 2.5 5.1 5.6 5.1 3.8 0 6-2.3 6-6.7V19.6h-2.3z" fill="#DCA848" />
+            </svg>
+            <span class="brand-wordmark" translate="no">
+              <span class="brand-jass">JASS</span><span class="brand-ide">IDE</span>
+            </span>
+          </a>
+          <p class="footer-author" data-i18n="footer.madeBy">Made by nuzamacuxe.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="https://github.com/Granadella/JassIDE-releases/releases/latest" rel="noopener" data-i18n="cta.download">Download for Windows</a>
+          <a href="https://github.com/Granadella/JassIDE-releases/releases" rel="noopener" data-i18n="dl.releaseNotes">Release notes</a>
+          <a href="https://github.com/Granadella/JassIDE-releases/issues" rel="noopener" data-i18n="cta.reportBug">Report a bug</a>
+        </nav>
+      </div>
+
+      <div class="footer-credits">
+        <p>
+          <strong data-i18n="footer.thanksLabel">Built with and thanks to:</strong>
+          <span data-i18n="footer.thanksList">
+            pjass (lep/pjass), JassHelper &amp; vJASS (Vexorian), clijasshelper (command-line JassHelper), AdicHelper (cJass), SFmpq (used by AdicHelper), UjAPI &amp; WC3_AngelScript, Devo's Map Doctor (MPQ/CASC/SLK reader, MIT), StormLib, Monaco Editor, JetBrains Mono &amp; Cinzel fonts.
+          </span>
+        </p>
+        <p class="footer-legal" data-i18n="footer.legal">
+          Not affiliated with or endorsed by Blizzard Entertainment. Warcraft is a trademark of Blizzard Entertainment.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-resolution screenshot viewer -->
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot preview">
+    <div class="lightbox-frame">
+      <div class="lightbox-bar">
+        <span class="lightbox-caption mono" id="lightbox-caption"></span>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+      <img class="lightbox-img" id="lightbox-img" src="assets/screens/hero-editor.png" width="1280" height="768" alt="" />
+    </div>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
